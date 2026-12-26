@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spice Kitchen | Demo Takeaway</title>
+  <meta name="description" content="Spice Kitchen demo takeaway website. View the menu and order online directly.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="#home" class="logo">Spice Kitchen</a>
+    <nav>
+      <a href="#menu">Menu</a>
+      <a href="#order">Order</a>
+      <a href="#contact">Contact</a>
+      <a href="#order" class="cart-link">Basket (<span id="cart-count">0</span>)</a>
+    </nav>
+  </header>
+
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <p class="tag">Demo website</p>
+      <h1>Authentic flavours, delivered fresh.</h1>
+      <p>Browse our menu and order directly. No app, no commission.</p>
+      <div class="hero-actions">
+        <a href="#menu" class="btn primary">View Menu</a>
+        <a href="#order" class="btn secondary">Order Now</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu" class="section">
+    <h2>Our Menu</h2>
+    <div class="filters">
+      <button class="filter active" data-filter="all">All</button>
+      <button class="filter" data-filter="starters">Starters</button>
+      <button class="filter" data-filter="mains">Mains</button>
+      <button class="filter" data-filter="desserts">Desserts</button>
+    </div>
+    <div id="menu-grid" class="menu-grid"></div>
+  </section>
+
+  <section id="order" class="section alt">
+    <h2>Your Order</h2>
+    <div class="order-layout">
+      <div class="basket">
+        <h3>Basket</h3>
+        <ul id="basket-items" class="basket-items">
+          <li class="empty">Your basket is empty.</li>
+        </ul>
+        <p class="total">Total: <strong>£<span id="basket-total">0.00</span></strong></p>
+      </div>
+
+      <form id="order-form" class="order-form">
+        <h3>Delivery details</h3>
+        <label>Name
+          <input type="text" id="name" name="name" required autocomplete="name">
+        </label>
+        <label>Phone
+          <input type="tel" id="phone" name="phone" required autocomplete="tel">
+        </label>
+        <label>Address / Collection
+          <select id="fulfilment" name="fulfilment">
+            <option value="Collection">Collection</option>
+            <option value="Delivery">Delivery</option>
+          </select>
+        </label>
+        <label>Address (for delivery)
+          <input type="text" id="address" name="address" autocomplete="street-address">
+        </label>
+        <label>Notes
+          <textarea id="notes" name="notes" rows="3"></textarea>
+        </label>
+        <button type="submit" class="btn primary full">Send order via WhatsApp</button>
+        <p id="form-message" class="form-message" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <section id="contact" class="section">
+    <h2>Find Us</h2>
+    <div class="contact-grid">
+      <div>
+        <p><strong>Address:</strong> 123 Demo Street, London (sample address)</p>
+        <p><strong>Phone:</strong> +44 0000 000000 (sample)</p>
+        <p><strong>Opening hours:</strong><br>
+          Mon–Thu: 17:00–23:00<br>
+          Fri–Sat: 17:00–00:00<br>
+          Sun: 16:00–22:30</p>
+      </div>
+      <iframe class="map"
+        title="Demo location map"
+        loading="lazy"
+        src="https://www.openstreetmap.org/export/embed.html?bbox=-0.1400%2C51.5000%2C-0.1200%2C51.5150&amp;layer=mapnik">
+      </iframe>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Spice Kitchen. This is a demo website for illustration purposes.</p>
+  </footer>
+
+  <script src="menu.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
