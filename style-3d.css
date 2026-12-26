@@ -1,0 +1,130 @@
+/* 3D and motion layer for Spice Kitchen. Loaded after style.css. */
+
+/* Hero: full-bleed 3D canvas behind the text */
+.hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.hero-3d {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.hero-3d canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.hero-content {
+  position: relative;
+  z-index: 1;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35);
+}
+.accent-word {
+  background: linear-gradient(90deg, #f7c948, #e67e22, #f7c948);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 4s linear infinite;
+}
+@keyframes shimmer {
+  to { background-position: 200% center; }
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0.8;
+  animation: bob 2s ease-in-out infinite;
+}
+.scroll-hint::after {
+  content: "";
+  display: block;
+  width: 1px;
+  height: 28px;
+  margin: 0.4rem auto 0;
+  background: linear-gradient(#fff, transparent);
+}
+@keyframes bob {
+  0%, 100% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, 6px); }
+}
+
+/* Entrance animation for the hero text */
+.hero-content.reveal {
+  animation: rise 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Scroll reveal for sections and cards */
+.reveal-ready {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: opacity, transform;
+}
+.reveal-ready.in-view {
+  opacity: 1;
+  transform: none;
+}
+
+/* Menu cards: 3D depth on hover */
+.menu-card {
+  transform-style: preserve-3d;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.8s ease;
+  position: relative;
+}
+.menu-card:hover {
+  box-shadow: 0 18px 40px rgba(192, 57, 43, 0.18);
+}
+.menu-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(247, 201, 72, 0.25), transparent 55%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+.menu-card:hover::before { opacity: 1; }
+
+/* Buttons: lift on hover */
+.btn {
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+.btn.primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(192, 57, 43, 0.35);
+}
+.btn.secondary:hover { transform: translateY(-2px); }
+
+/* Header: frosted glass once you scroll */
+.site-header {
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.site-header.scrolled {
+  background: rgba(43, 27, 18, 0.85);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* Reduced motion: keep everything visible, no animation */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .reveal-ready { opacity: 1; transform: none; }
+}

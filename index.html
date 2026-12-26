@@ -6,6 +6,14 @@
   <title>Spice Kitchen | Demo Takeaway</title>
   <meta name="description" content="Spice Kitchen demo takeaway website. View the menu and order online directly.">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style-3d.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+    }
+  }
+  </script>
 </head>
 <body>
 
@@ -20,15 +28,17 @@
   </header>
 
   <section id="home" class="hero">
-    <div class="hero-content">
+    <div id="hero-3d" class="hero-3d" aria-hidden="true"></div>
+    <div class="hero-content reveal">
       <p class="tag">Demo website</p>
-      <h1>Authentic flavours, delivered fresh.</h1>
+      <h1>Authentic flavours, <span class="accent-word">delivered fresh.</span></h1>
       <p>Browse our menu and order directly. No app, no commission.</p>
       <div class="hero-actions">
         <a href="#menu" class="btn primary">View Menu</a>
         <a href="#order" class="btn secondary">Order Now</a>
       </div>
     </div>
+    <div class="scroll-hint" aria-hidden="true">Scroll</div>
   </section>
 
   <section id="menu" class="section">
@@ -104,5 +114,6 @@
 
   <script src="menu.js"></script>
   <script src="script.js"></script>
+  <script type="module" src="hero3d.js"></script>
 </body>
 </html>
