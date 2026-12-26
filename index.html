@@ -5,8 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Spice Kitchen | Demo Takeaway</title>
   <meta name="description" content="Spice Kitchen demo takeaway website. View the menu and order online directly.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="style-3d.css">
+  <link rel="stylesheet" href="style-pro.css">
   <script type="importmap">
   {
     "imports": {
@@ -41,7 +45,31 @@
     <div class="scroll-hint" aria-hidden="true">Scroll</div>
   </section>
 
+  <section id="story" class="section story">
+    <p class="eyebrow">Our story</p>
+    <h2>Recipes passed down, cooked fresh every day</h2>
+    <p class="lead">Every dish starts with whole spices, slow-cooked sauces and ingredients chosen for flavour. We keep it simple: honest food, made to order.</p>
+    <div class="values">
+      <article class="value">
+        <span class="value-icon" aria-hidden="true">🌿</span>
+        <h3>Fresh daily</h3>
+        <p>Spice blends are ground in-house each morning.</p>
+      </article>
+      <article class="value">
+        <span class="value-icon" aria-hidden="true">🔥</span>
+        <h3>Cooked to order</h3>
+        <p>Nothing waits under a heat lamp. Your dish is made when you order it.</p>
+      </article>
+      <article class="value">
+        <span class="value-icon" aria-hidden="true">🥗</span>
+        <h3>Plenty for everyone</h3>
+        <p>Vegetarian and dairy-free options marked clearly on the menu.</p>
+      </article>
+    </div>
+  </section>
+
   <section id="menu" class="section">
+    <p class="eyebrow">Eat well</p>
     <h2>Our Menu</h2>
     <div class="filters">
       <button class="filter active" data-filter="all">All</button>
@@ -90,9 +118,11 @@
   </section>
 
   <section id="contact" class="section">
+    <p class="eyebrow">Visit us</p>
     <h2>Find Us</h2>
     <div class="contact-grid">
       <div>
+        <p id="open-status" class="open-status" role="status" aria-live="polite">Checking opening hours…</p>
         <p><strong>Address:</strong> 123 Demo Street, London (sample address)</p>
         <p><strong>Phone:</strong> +44 0000 000000 (sample)</p>
         <p><strong>Opening hours:</strong><br>
@@ -115,5 +145,14 @@
   <script src="menu.js"></script>
   <script src="script.js"></script>
   <script type="module" src="hero3d.js"></script>
+  <script src="enhance.js"></script>
+
+  <div id="mobile-cart" class="mobile-cart" hidden>
+    <a href="#order">
+      <span><span id="mobile-count">0</span> item(s)</span>
+      <strong>View basket · £<span id="mobile-total">0.00</span></strong>
+    </a>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
